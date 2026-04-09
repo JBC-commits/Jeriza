@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Jeriza, Keep Running 🏃‍♀️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blush: #f7c5d0;
+      --lavender: #d9c9f0;
+      --mint: #c3e8d8;
+      --rose: #e8a0b0;
+      --soft-white: #fdf6f9;
+      --petal: #fbe8ee;
+      --text-dark: #5a3a4a;
+      --text-mid: #9c6b7e;
+      --gold: #e8c9a0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fde8f0 0%, #f0e6f8 30%, #e6f4ef 60%, #fde8f0 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      font-family: 'Lato', sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .marquee-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.45);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(247,197,208,0.5);
+      overflow: hidden;
+      height: 42px;
+      display: flex;
+      align-items: center;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      padding: 0 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--text-mid);
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .marquee-item::after {
+      content: '✦';
+      color: var(--blush);
+      font-style: normal;
+      font-size: 0.65rem;
+    }
+
+    /* LOCK SCREEN */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(135deg, #fde8f0 0%, #f0e6f8 40%, #e6f4ef 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: gradientShift 12s ease infinite;
+      background-size: 400% 400%;
+    }
+    #lockScreen.hidden {
+      animation: fadeOutLock 0.7s ease forwards;
+      pointer-events: none;
+    }
+    @keyframes fadeOutLock {
+      to { opacity: 0; transform: scale(1.04); }
+    }
+    .lock-card {
+      background: rgba(255,255,255,0.65);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 32px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 60px rgba(200,120,150,0.18);
+      padding: 48px 44px 40px;
+      text-align: center;
+      max-width: 380px;
+      width: 90%;
+      animation: fadeUp 0.9s ease both;
+    }
+    .lock-icon {
+      font-size: 2.8rem;
+      margin-bottom: 6px;
+      display: block;
+      animation: heartbeat 1.8s ease infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.12); }
+    }
+
+    /* LOCK SCREEN PHOTO */
+    .lock-photo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      display: block;
+      border: 3px solid var(--blush);
+      box-shadow: 0 4px 20px rgba(200,120,150,0.25);
+    }
+    .lock-photo-placeholder {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--lavender));
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      border: 3px solid rgba(255,255,255,0.8);
+    }
+
+    .lock-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--rose);
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+    .lock-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .lock-input-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .lock-input-wrap input {
+      width: 100%;
+      padding: 14px 46px 14px 18px;
+      border: 1.5px solid var(--blush);
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      background: rgba(255,255,255,0.7);
+      outline: none;
+      text-align: center;
+      letter-spacing: 0.15em;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .lock-input-wrap input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232,160,176,0.18);
+    }
+    .lock-input-wrap input.error {
+      border-color: #e87070;
+      animation: shake 0.4s ease;
+    }
+    .toggle-pw {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text-mid);
+      padding: 0;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25%      { transform: translateX(-8px); }
+      75%      { transform: translateX(8px); }
+    }
+    .lock-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--rose), var(--lavender));
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(200,120,150,0.3);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .lock-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,120,150,0.4); }
+    .lock-error {
+      font-size: 0.8rem;
+      color: #d05070;
+      margin-top: 10px;
+      min-height: 18px;
+      letter-spacing: 0.04em;
+    }
+    .lock-petals { position: fixed; inset: 0; pointer-events: none; z-index: 998; }
+
+    /* MAIN CONTENT */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 100px 24px 80px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 52px;
+      animation: fadeUp 1s ease both;
+    }
+    .header .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      background: rgba(255,255,255,0.55);
+      border: 1px solid var(--blush);
+      border-radius: 30px;
+      padding: 6px 18px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .header h1 em { color: var(--rose); font-style: italic; }
+    .header p {
+      font-size: 0.95rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+    .heart-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0 0;
+      color: var(--rose);
+      font-size: 1.1rem;
+    }
+    .heart-divider::before,
+    .heart-divider::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--blush));
+    }
+    .heart-divider::after { background: linear-gradient(to left, transparent, var(--blush)); }
+
+    /* MOTIVATION CARDS */
+    .moto-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .moto-card {
+      background: rgba(255,255,255,0.6);
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(200,130,160,0.12), 0 2px 8px rgba(180,120,150,0.08);
+      overflow: hidden;
+      animation: fadeUp 0.8s ease both;
+      display: flex;
+      flex-direction: column;
+    }
+    .moto-card:nth-child(1) { animation-delay: 0.15s; }
+    .moto-card:nth-child(2) { animation-delay: 0.25s; }
+    .moto-card:nth-child(3) { animation-delay: 0.35s; }
+
+    /* Alternate layout: image left / image right */
+    .moto-card.layout-right {
+      flex-direction: column;
+    }
+
+    @media (min-width: 600px) {
+      .moto-card {
+        flex-direction: row;
+        min-height: 260px;
+      }
+      .moto-card.layout-right {
+        flex-direction: row-reverse;
+      }
+    }
+
+    .moto-photo {
+      flex: 0 0 45%;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--petal) 0%, var(--lavender) 100%);
+      min-height: 240px;
+    }
+    .moto-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .moto-card:hover .moto-photo img { transform: scale(1.05); }
+
+    .moto-content {
+      flex: 1;
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .moto-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blush), var(--lavender));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .moto-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+    .moto-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      color: var(--text-dark);
+      line-height: 1.35;
+    }
+    .moto-content h2 em { color: var(--rose); font-style: italic; }
+    .moto-content p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      line-height: 1.75;
+    }
+    .moto-content p strong { color: var(--text-dark); font-weight: 400; }
+
+    /* BOTTOM MESSAGE */
+    .bottom-message {
+      margin-top: 48px;
+      padding: 36px 32px 40px;
+      background: rgba(255,255,255,0.52);
+      border: 1px solid rgba(255,255,255,0.88);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 40px rgba(200,120,150,0.13);
+      text-align: center;
+      animation: fadeUp 0.8s 0.7s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+    .bottom-message::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(247,197,208,0.18) 0%, rgba(217,201,240,0.18) 50%, rgba(195,232,216,0.12) 100%);
+      pointer-events: none;
+    }
+    .bottom-message .bm-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+    .bottom-message h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      color: var(--text-dark);
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+    .bottom-message h2 em { color: var(--rose); font-style: italic; }
+    .bottom-message .bm-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bottom-message .bm-line {
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+    }
+    .bottom-message .bm-line strong {
+      color: var(--text-dark);
+      font-weight: 400;
+    }
+    .bottom-message .bm-sig {
+      margin-top: 22px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--rose);
+    }
+    .bm-flowers {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 6px;
+      display: block;
+    }
+
+    /* PETALS */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: floatDown linear infinite;
+      z-index: 0;
+    }
+    @keyframes floatDown {
+      0%   { transform: translateY(-60px) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* APRIL 19 RACE BANNER */
+    .race-banner {
+      margin: 48px 0 0;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+    .race-banner-inner {
+      background: linear-gradient(135deg, rgba(232,160,176,0.28) 0%, rgba(217,201,240,0.28) 50%, rgba(195,232,216,0.2) 100%);
+      border: 2px solid rgba(232,160,176,0.55);
+      border-radius: 28px;
+      padding: 40px 36px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 48px rgba(200,120,150,0.18);
+    }
+    .race-banner-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.45);
+      pointer-events: none;
+    }
+    .race-date-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+    .race-emoji-row {
+      font-size: 2rem;
+      letter-spacing: 10px;
+      margin-bottom: 16px;
+    }
+    .race-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .race-title em { color: var(--rose); font-style: italic; }
+    .race-msg {
+      font-size: 0.93rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .race-msg strong { color: var(--text-dark); font-weight: 400; }
+    .race-countdown {
+      margin: 24px auto 20px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+    .countdown-box {
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(232,160,176,0.4);
+      border-radius: 16px;
+      padding: 14px 18px 10px;
+      min-width: 70px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    .countdown-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--rose);
+      line-height: 1;
+      display: block;
+    }
+    .countdown-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-top: 4px;
+      display: block;
+    }
+    .race-sig {
+      margin-top: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--rose);
+      position: relative;
+      line-height: 1.8;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(90,50,70,0.55);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-inner {
+      max-width: 88vw;
+      max-height: 88vh;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(80,40,60,0.35);
+      animation: popIn 0.35s cubic-bezier(.2,.8,.3,1) both;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .lightbox-inner img {
+      max-width: 88vw;
+      max-height: 88vh;
+      display: block;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-dark);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .wrapper { padding: 60px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="marquee-nav">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</nav>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+  <div class="lock-petals" id="lockPetals"></div>
+  <div class="lock-card">
+    <span class="lock-icon">🏃‍♀️</span>
+    <!-- LOCK SCREEN PHOTO: replace the src below with your image link -->
+    <img class="lock-photo" src="https://scontent.fmnl37-2.fna.fbcdn.net/v/t39.30808-6/668149447_122119644783194216_8835591253376351423_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeFfPcbHx1oVvvmWPoqE8u-nOsSI-jK1nr46xIj6MrWevlY2Oga3QmAZjf-PMAFZM4HV3YQFwV_Yv9SAjOayyAjD&_nc_ohc=gmiuIvSv4uAQ7kNvwFNeo-B&_nc_oc=AdrU80V7tlHXjOZBmgu8pofsgZN18-ozyhucX3AYb-dXtdbT_2KXxtuMyPYP4tbeUGE&_nc_zt=23&_nc_ht=scontent.fmnl37-2.fna&_nc_gid=_oNO-VoNqZ-gZpEx-N_CFw&_nc_ss=7a3a8&oh=00_Af09qpKWWywscpWhzx0TbZ_zwa2Su7m_C8WSZSzYn7MhGg&oe=69DD8404" alt="Jeriza" onerror="this.style.display='none';document.getElementById('lockPhotoFallback').style.display='flex'"/>
+    <div class="lock-photo-placeholder" id="lockPhotoFallback" style="display:none">🏃‍♀️</div>
+    <div class="lock-name">Jeriza</div>
+    <div class="lock-subtitle">✦ Enter to open your gallery ✦</div>
+    <div class="lock-input-wrap">
+      <input type="password" id="pwInput" placeholder="Enter password…" onkeydown="if(event.key==='Enter') checkPw()"/>
+      <button class="toggle-pw" onclick="togglePw()" id="toggleBtn" title="Show/hide">👁</button>
+    </div>
+    <button class="lock-btn" onclick="checkPw()">💌 Open</button>
+    <div class="lock-error" id="lockError"></div>
+  </div>
+</div>
+
+<!-- FLOATING PETALS -->
+<div id="petals"></div>
+
+<!-- MAIN WRAPPER -->
+<div class="wrapper">
+
+  <header class="header">
+    <div class="tag">✦ A Little Something For You ✦</div>
+    <h1>Keep Running, <em>Jeriza</em> 🏃‍♀️</h1>
+    <p>Every step you take is proof of how strong you are.</p>
+    <div class="heart-divider">♡</div>
+  </header>
+
+  <div class="moto-grid">
+
+    <!-- CARD 1 — image on the left -->
+    <div class="moto-card layout-left">
+      <div class="moto-photo">
+        <!-- CARD 1 PHOTO: replace the src below with your image link -->
+        <img src="https://scontent.fmnl37-2.fna.fbcdn.net/v/t39.30808-6/668133565_122119645047194216_7093418914554403102_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeEetnt2hnxM6D5PozJmIx3Pybnb00kw4pnJudvTSTDimUEUQYblmNEgSYbvLFXlS8nt0WKSS65bUx0L-UoEApDj&_nc_ohc=yZeqSoOU6voQ7kNvwGG-yec&_nc_oc=AdrDcBcztf1ejqdcu1z9cW9djS4ThBoijLq9QfAed6Lq12giD3ZBoZk5-YqxNo2kFDA&_nc_zt=23&_nc_ht=scontent.fmnl37-2.fna&_nc_gid=HNra9BmjRLDIfSaDqdA9uA&_nc_ss=7a3a8&oh=00_Af3EgZabjmQyuxQzrMrMyjFEQXeHNyQ8lK6h6Te47oOQkg&oe=69DD8E3E" alt="Jeriza running" onclick="openLightbox(this.src)" style="cursor:pointer"/>
+      </div>
+      <div class="moto-content">
+        <div class="moto-number">1</div>
+        <div class="moto-tag">✦ Every Step Matters ✦</div>
+        <h2>You lace up when others <em>stay in bed.</em> That already says everything.</h2>
+        <p>Most people talk about running. You actually do it. <strong>Every early morning, every tired evening, every km logged</strong> — that is discipline that most people will never understand. But you live it, Jeriza. And that makes you extraordinary.</p>
+      </div>
+    </div>
+
+    <!-- CARD 2 — image on the right -->
+    <div class="moto-card layout-right">
+      <div class="moto-photo">
+        <!-- CARD 2 PHOTO: replace the src below with your image link -->
+        <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/668942923_122119645263194216_1824253466792227740_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeEy_Z7RIR-3K2COlwfas6f3ikD65khT_ZuKQPrmSFP9m76V9qjFuK2cRRRDVHi761OBFXRe5jVgfWQLAFzNqIKm&_nc_ohc=JRPmkYcmT8AQ7kNvwHrgWjZ&_nc_oc=Adq8IOzFFU99pYWO2AgPH4qqD9184SD7kEq9sgJ58BTou3FW5eP2GZ3pSy0PZuemKaI&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=ZWYRCRfL8hwqr3SJnOOLTQ&_nc_ss=7a3a8&oh=00_Af1dY-1ynerPowEAYr6fRlzPi9lI14s6Bt9vbKlMh6RwXA&oe=69DD7C69" alt="Jeriza running" onclick="openLightbox(this.src)" style="cursor:pointer"/>
+      </div>
+      <div class="moto-content">
+        <div class="moto-number">2</div>
+        <div class="moto-tag">✦ Trust Your Training ✦</div>
+        <h2>Your body remembers <em>every run you've ever done.</em></h2>
+        <p>All those training days — the sore legs, the heavy breathing, the moments you wanted to stop but didn't — <strong>they are all stored inside you.</strong> On race day, your body will remember. <strong>Trust the work you have already put in, Jeriza. It is more than enough.</strong></p>
+      </div>
+    </div>
+
+    <!-- CARD 3 — image on the left -->
+    <div class="moto-card layout-left">
+      <div class="moto-photo">
+        <!-- CARD 3 PHOTO: replace the src below with your image link -->
+        <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/667871041_122119645521194216_9182859142302233135_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeEquHhFvxIC7tcKbUsfODGRZFrpoz5J8alkWumjPknxqdJ8jMUU3jI5F1XmPnNtrR-xaXR3inrLU9_J4ulzRGeU&_nc_ohc=FGkmzR6y4gAQ7kNvwF21AZx&_nc_oc=AdruFnr9BD0ED1lMqVBpo3ccWNaDRy2MFDqlB3ouvtk9Kf5rS3qCSlS1krDCoVKSrmY&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=gaxcDH3Sn7R9dMU1jjLvbQ&_nc_ss=7a3a8&oh=00_Af3-We87ad8D8omWmyxaBkphoY8a83TEIjlZ_jRdjdGXcQ&oe=69DD94C1" alt="Jeriza running" onclick="openLightbox(this.src)" style="cursor:pointer"/>
+      </div>
+      <div class="moto-content">
+        <div class="moto-number">3</div>
+        <div class="moto-tag">✦ Run Your Race ✦</div>
+        <h2>Don't run their race. <em>Run yours.</em> Yours is the only one that matters.</h2>
+        <p>On April 19, there will be many runners around you — but forget the crowd. <strong>Run your own pace. Breathe your own breath. Feel your own strength.</strong> This race is yours, Jeriza. Every finish line you cross is a story only you can tell. 🏁</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- APRIL 19 RACE CARD -->
+  <div class="race-banner">
+    <div class="race-banner-inner">
+      <span class="race-date-tag">✦ April 19, 2026 ✦</span>
+      <div class="race-emoji-row">🏁 🏃‍♀️ 👟</div>
+      <h2 class="race-title">This is <em>your</em> day, Jeriza.</h2>
+      <p class="race-msg">You have trained for this. You have shown up even when it was hard, even when you were tired, even when nobody was watching. <strong>April 19 is not just a race — it is proof of everything you have worked for.</strong></p>
+      <p class="race-msg">When you cross that starting line, carry with you every early morning, every long run, every drop of sweat. <strong>And when you cross the finish line — and you will — know that every single person cheering for you is so incredibly proud.</strong></p>
+      <div class="race-countdown" id="raceCountdown"></div>
+      <div class="race-sig">Go get that finish line, Jeriza! MAGHULAT IMONG UYAB SA FINISH LINE 💪🌟<br><span style="font-size:0.85rem;opacity:0.8;">We are all rooting for you! 💕</span></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM MESSAGE -->
+  <div class="bottom-message">
+    <span class="bm-flowers">🏃‍♀️ 👟 🌟</span>
+    <div class="bm-tag">✦ Just for you, Jeriza ✦</div>
+    <h2>You are <em>more than your pace.</em> You are the whole journey.</h2>
+    <div class="bm-lines">
+      <p class="bm-line">Running is not just something you do — <strong>it is a part of who you are.</strong> Every evening, every tired leg, every finish line crossed — that is all you, Jeriza. That is all your strength.</p>
+      <p class="bm-line">On the days when it feels too hard, remember: <strong>the fact that you are out there is already extraordinary.</strong> Most people only wish they had your discipline. You actually live it.</p>
+      <p class="bm-line">So keep running — <strong>not because you have to, but because you love it.</strong> Because it makes you feel powerful. Because every stride is a reminder of what you are made of. 💪</p>
+      <p class="bm-line">No matter the distance, no matter the pace — <strong>you are a runner, and that is something to be incredibly proud of.</strong> 🌟</p>
+    </div>
+    <div class="bm-sig">— Ikaw na jud ang pinaka-padayon, Jeriza. Ayaw undang! 💕</div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" id="lightboxInner">
+    <img id="lightboxImg" src="" alt=""/>
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  </div>
+</div>
+
+<script>
+  const CORRECT_PW = 'wala ko kabalo';
+
+  // Lock screen petals
+  const lp = document.getElementById('lockPetals');
+  const pe = ['🏃‍♀️','👟','🌟','✨','💨'];
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = pe[Math.floor(Math.random() * pe.length)];
+    el.style.cssText = `left:${Math.random()*100}vw;font-size:${0.9+Math.random()*0.8}rem;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*8}s;`;
+    lp.appendChild(el);
+  }
+
+  function checkPw() {
+    const val = document.getElementById('pwInput').value;
+    const inp = document.getElementById('pwInput');
+    if (val === CORRECT_PW) {
+      document.getElementById('lockScreen').classList.add('hidden');
+      setTimeout(() => document.getElementById('lockScreen').style.display = 'none', 700);
+    } else {
+      inp.classList.add('error');
+      document.getElementById('lockError').textContent = '👟 Oops! Wrong password, try again.';
+      setTimeout(() => { inp.classList.remove('error'); document.getElementById('lockError').textContent = ''; }, 1800);
+      inp.value = '';
+    }
+  }
+
+  function togglePw() {
+    const inp = document.getElementById('pwInput');
+    const btn = document.getElementById('toggleBtn');
+    if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+    else { inp.type = 'password'; btn.textContent = '👁'; }
+  }
+
+  // Marquee notes
+  const notes = [
+    'Keep running, Jeriza — every step is a victory 🏃‍♀️',
+    'Your pace, your race. Never stop. 💨',
+    'The road is long but you are longer 🌟',
+    'Lace up, show up, never give up 👟',
+    'Jeriza, your strength is your superpower ✨',
+    'Run like the finish line is just the beginning 🏁',
+    'Every kilometer makes you stronger, Jeriza 💪',
+    'The only bad run is the one that didn\'t happen 🌟',
+    'Your feet know the way — just trust them 👟',
+    'You were born to run and thrive, Jeriza 🏃‍♀️',
+  ];
+  const track = document.getElementById('marqueeTrack');
+  [...notes, ...notes].forEach(note => {
+    const item = document.createElement('span');
+    item.className = 'marquee-item';
+    item.textContent = note;
+    track.appendChild(item);
+  });
+
+  // Main page petals
+  const petalEmojis = ['🏃‍♀️','👟','🌟','✨','💨','🌸'];
+  const container = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    el.style.cssText = `left:${Math.random()*100}vw;font-size:${0.9+Math.random()*0.9}rem;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*8}s;`;
+    container.appendChild(el);
+  }
+
+  // Countdown to April 19 2026
+  function updateCountdown() {
+    const target = new Date('2026-04-19T00:00:00');
+    const now = new Date();
+    const diff = target - now;
+    const el = document.getElementById('raceCountdown');
+    if (!el) return;
+    if (diff <= 0) {
+      el.innerHTML = '<div class="countdown-box"><span class="countdown-num">🏁</span><span class="countdown-label">Race Day!</span></div>';
+      return;
+    }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hrs  = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+    el.innerHTML = `
+      <div class="countdown-box"><span class="countdown-num">${days}</span><span class="countdown-label">Days</span></div>
+      <div class="countdown-box"><span class="countdown-num">${String(hrs).padStart(2,'0')}</span><span class="countdown-label">Hours</span></div>
+      <div class="countdown-box"><span class="countdown-num">${String(mins).padStart(2,'0')}</span><span class="countdown-label">Mins</span></div>
+      <div class="countdown-box"><span class="countdown-num">${String(secs).padStart(2,'0')}</span><span class="countdown-label">Secs</span></div>
+    `;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.currentTarget.tagName === 'BUTTON') {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')});
+  });
+</script>
+</body>
+</html>
